@@ -1,0 +1,730 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monthly Closing Report — BazaarPOS</title>
+  <script>
+    if (sessionStorage.getItem('bazaarpos_admin_auth') !== 'true') {
+      document.documentElement.style.display = 'none';
+      window.location.replace('admin_login_sign_up.html?next=monthly_closing_report.html');
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#781F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9A3412',
+        'light-on-primary-container': '#FFBDA9',
+        'light-secondary': '#006A63',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#99EFE5',
+        'light-on-secondary-container': '#006F67',
+        'light-tertiary': '#004172',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005999',
+        'light-on-tertiary-container': '#ABCFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#241916',
+        'light-surface': '#FFF8F6',
+        'light-surface-dim': '#EBD5D0',
+        'light-surface-bright': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1ED',
+        'light-surface-container': '#FFE9E4',
+        'light-surface-container-high': '#F9E4DE',
+        'light-surface-container-highest': '#F4DED8',
+        'light-on-surface': '#241916',
+        'light-surface-variant': '#FCDCD3',
+        'light-on-surface-variant': '#57423C',
+        'light-outline': '#8B716A',
+        'light-outline-variant': '#DEC0B7',
+        'light-inverse-surface': '#3A2D2A',
+        'light-inverse-on-surface': '#FFEDE8',
+        'light-inverse-primary': '#FFB59F',
+        'dark-primary': '#FFB59F',
+        'dark-on-primary': '#5F1600',
+        'dark-primary-container': '#9A3412',
+        'dark-on-primary-container': '#FFBDA9',
+        'dark-secondary': '#80D5CB',
+        'dark-on-secondary': '#003733',
+        'dark-secondary-container': '#007068',
+        'dark-on-secondary-container': '#9AF0E5',
+        'dark-tertiary': '#A0CAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#005999',
+        'dark-on-tertiary-container': '#ABCFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1B110E',
+        'dark-on-background': '#F4DED8',
+        'dark-surface': '#1B110E',
+        'dark-surface-dim': '#1B110E',
+        'dark-surface-bright': '#443632',
+        'dark-surface-container-lowest': '#160C09',
+        'dark-surface-container-low': '#241916',
+        'dark-surface-container': '#281D1A',
+        'dark-surface-container-high': '#342724',
+        'dark-surface-container-highest': '#3F322E',
+        'dark-on-surface': '#F4DED8',
+        'dark-surface-variant': '#57423C',
+        'dark-on-surface-variant': '#DEC0B7',
+        'dark-outline': '#A68B83',
+        'dark-outline-variant': '#57423C',
+        'dark-inverse-surface': '#F4DED8',
+        'dark-inverse-on-surface': '#3A2D2A',
+        'dark-inverse-primary': '#A53C19',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=IBM+Plex+Mono:wght@500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Horizontal Navigation Bar -->
+    <header class="bg-light-surface-container-lowest border-b-[1.5px] border-light-outline-variant sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <!-- Brand Mark -->
+        <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 shrink-0 hover:opacity-85 transition-opacity">
+          <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">smartphone</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-base sm:text-title-lg text-light-on-surface leading-none" data-design-text-token="title-lg">BazaarPOS</span>
+            <span class="font-body text-xs sm:text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Retail Ledger</span>
+          </div>
+        </a>
+
+        <!-- Navigation Tabs (Desktop) -->
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1">
+          <a href="index.html" class="px-3.5 py-2 rounded font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[18px]">storefront</span>
+            <span data-design-text-token="label-lg">Online Store</span>
+          </a>
+          <a href="sales_purchase_entry.html" class="px-3.5 py-2 rounded font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Sales &amp; Purchase Entry</span>
+          </a>
+          <a href="monthly_closing_report.html" aria-current="page" class="px-3.5 py-2 rounded bg-light-surface-container-low border-[1.5px] border-light-outline-variant font-label text-label-lg text-light-primary">
+            <span data-design-text-token="label-lg">Monthly Closing</span>
+          </a>
+          <a href="monthly_closing_report.html?filter=udhaar" class="px-3.5 py-2 rounded font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Udhaar</span>
+          </a>
+        </nav>
+
+        <!-- Auth & Quick Entry CTA -->
+        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <button type="button" onclick="sessionStorage.removeItem('bazaarpos_admin_auth'); window.location.href='admin_login_sign_up.html';" class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded bg-light-surface-container-lowest text-light-error border-[1.5px] border-light-outline-variant hover:bg-light-error-container font-label text-xs sm:text-label-lg transition-colors duration-state-change flex items-center gap-1.5" title="Sign out of Dashboard">
+            <span class="material-symbols-outlined text-[18px]">logout</span>
+            <span class="hidden sm:inline" data-design-text-token="label-lg">Logout</span>
+          </button>
+          <!-- COMPONENT: button-with-icon -->
+          <button id="open-entry-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded bg-light-secondary text-light-on-secondary border-[1.5px] border-light-secondary hover:opacity-95 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+            <span class="font-label text-xs sm:text-label-lg" data-design-text-token="label-lg">Quick Entry</span>
+          </button>
+          <!-- Mobile Menu Hamburger Button -->
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle Navigation Menu" class="md:hidden w-9 h-9 rounded border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-low transition-colors">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu-drawer" class="hidden md:hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-4 py-3 flex flex-col gap-2">
+        <a href="index.html" class="px-3 py-2 rounded font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low flex items-center gap-2">
+          <span class="material-symbols-outlined text-[18px]">storefront</span>
+          <span>Online Store</span>
+        </a>
+        <a href="sales_purchase_entry.html" class="px-3 py-2 rounded font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low flex items-center gap-2">
+          <span class="material-symbols-outlined text-[18px]">point_of_sale</span>
+          <span>Sales &amp; Purchase Entry</span>
+        </a>
+        <a href="monthly_closing_report.html" class="px-3 py-2 rounded bg-light-surface-container-low font-label text-label-md text-light-primary font-semibold flex items-center gap-2">
+          <span class="material-symbols-outlined text-[18px]">account_balance_wallet</span>
+          <span>Monthly Closing</span>
+        </a>
+        <a href="monthly_closing_report.html?filter=udhaar" class="px-3 py-2 rounded font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low flex items-center gap-2">
+          <span class="material-symbols-outlined text-[18px]">money_off</span>
+          <span>Udhaar Ledger</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-6 lg:px-8 py-8 flex flex-col gap-8">
+
+      <!-- Page Title & Month Selector Row -->
+      <section class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-light-outline-variant pb-6">
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center gap-3">
+            <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+              Monthly Closing Report
+            </h1>
+            <span id="month-status-pill" data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warning-container text-on-warning-container">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Open for Audit</span>
+            </span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-md">
+            Reconcile cash collected, supplier payables, and pending customer udhaar by IMEI before locking the month.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <label for="month-select" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Period</label>
+          <select id="month-select" class="rounded bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant px-3.5 py-2 font-label text-label-lg text-light-on-surface focus:border-light-primary focus:ring-0">
+            <option value="2026-11" selected>November 2026</option>
+            <option value="2026-10">October 2026 (Locked)</option>
+            <option value="2026-09">September 2026 (Locked)</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Split 2-Column Closing Sheet (Left 2/3 Ledger, Right 1/3 Sticky Closing Summary) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left 2/3: IMEI Transaction & Udhaar Ledger -->
+        <section class="lg:col-span-8 flex flex-col gap-5">
+
+          <!-- Search + Filter Chips Bar -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <!-- Filter Chips -->
+            <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter transactions">
+              <button type="button" data-filter="all" class="filter-chip px-3.5 py-1.5 rounded-full border-[1.5px] border-light-primary bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">All Entries</span>
+              </button>
+              <button type="button" data-filter="sale" class="filter-chip px-3.5 py-1.5 rounded-full border-[1.5px] border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-sm transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Sales</span>
+              </button>
+              <button type="button" data-filter="purchase" class="filter-chip px-3.5 py-1.5 rounded-full border-[1.5px] border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-sm transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Purchases</span>
+              </button>
+              <button type="button" data-filter="udhaar" class="filter-chip px-3.5 py-1.5 rounded-full border-[1.5px] border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-sm transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Pending Udhaar</span>
+              </button>
+            </div>
+
+            <!-- Search Input -->
+            <!-- COMPONENT: input-field-search -->
+            <label data-component-id="input-field-search" data-component-type="input-field" data-component-variant="search" class="relative flex items-center w-full sm:w-72">
+              <span class="material-symbols-outlined text-[18px] text-light-outline absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+              <input id="ledger-search" type="search" placeholder="Search IMEI, model, or party..." class="w-full pl-9 pr-3 py-2 rounded bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-0">
+            </label>
+          </div>
+
+          <!-- IMEI Ledger Table -->
+          <!-- COMPONENT: table-interactive -->
+          <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant rounded-md overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-light-surface-container-low border-b-[1.5px] border-light-outline-variant">
+                    <th scope="col" class="py-3.5 px-4 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">
+                      <span data-design-text-token="label-sm">Device &amp; IMEI</span>
+                    </th>
+                    <th scope="col" class="py-3.5 px-3 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">
+                      <span data-design-text-token="label-sm">Party</span>
+                    </th>
+                    <th scope="col" class="py-3.5 px-3 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider text-right">
+                      <span data-design-text-token="label-sm">Amount</span>
+                    </th>
+                    <th scope="col" class="py-3.5 px-3 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">
+                      <span data-design-text-token="label-sm">Status</span>
+                    </th>
+                    <th scope="col" class="py-3.5 px-4 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider text-right">
+                      <span data-design-text-token="label-sm">Action</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="ledger-body" class="divide-y divide-light-outline-variant">
+                  <!-- Rows populated by inline script -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Table Footer Summary -->
+            <div class="bg-light-surface-container-low border-t-[1.5px] border-light-outline-variant px-4 py-3.5 flex items-center justify-between gap-4">
+              <span id="ledger-count" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Showing 7 of 7 entries</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">All IMEIs verified</span>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- Right 1/3: Sticky Monthly Closing Summary & Cash vs Credit Audit -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-24 flex flex-col gap-6">
+
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-low border-[1.5px] border-light-outline-variant rounded-md p-6 flex flex-col gap-6">
+            <header class="flex items-start justify-between gap-3 border-b border-light-outline-variant pb-4">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Closing Audit</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Cash vs. credit reconciliation</p>
+              </div>
+              <span class="material-symbols-outlined text-light-primary text-[24px]" aria-hidden="true">fact_check</span>
+            </header>
+
+            <!-- Hero Net Profit / Cash Position -->
+            <div class="bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant rounded p-4 flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Net Monthly Profit</span>
+              <span id="summary-net-profit" class="font-headline text-display-lg-mobile text-light-secondary tabular-nums" data-design-text-token="display-lg-mobile">$1,840.00</span>
+              <span id="summary-cash-collected" class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Cash in drawer: $3,250.00</span>
+            </div>
+
+            <!-- Breakdown Rows -->
+            <div class="flex flex-col gap-3.5">
+              <div class="flex items-center justify-between gap-4">
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Total Sales</span>
+                <span id="summary-total-sales" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">$4,330.00</span>
+              </div>
+              <div class="flex items-center justify-between gap-4">
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Total Purchases</span>
+                <span id="summary-total-purchases" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">$2,490.00</span>
+              </div>
+
+              <div class="border-t border-light-outline-variant my-1"></div>
+
+              <div class="flex items-center justify-between gap-4">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-warning"></span>
+                  <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Customer Udhaar Due</span>
+                </div>
+                <span id="summary-udhaar-due" class="font-mono text-mono-md text-warning tabular-nums" data-design-text-token="mono-md">$640.00</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-4">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-light-error"></span>
+                  <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Supplier Payables</span>
+                </div>
+                <span id="summary-supplier-due" class="font-mono text-mono-md text-light-error tabular-nums" data-design-text-token="mono-md">$440.00</span>
+              </div>
+            </div>
+
+            <!-- Primary Closing Action -->
+            <footer class="pt-2 flex flex-col gap-3">
+              <!-- COMPONENT: button-primary -->
+              <button id="close-month-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded bg-light-primary text-light-on-primary border-[1.5px] border-light-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lock</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Close &amp; Lock Month</span>
+              </button>
+              <p id="closing-hint" class="font-body text-body-sm text-light-on-surface-variant text-center" data-design-text-token="body-sm">
+                Carries pending udhaar into December 2026 automatically.
+              </p>
+            </footer>
+          </article>
+
+        </aside>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Quick Entry Modal (Hidden by default) -->
+  <div id="entry-modal" class="hidden fixed inset-0 z-50 bg-light-on-surface/40 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="entry-modal-title">
+    <div class="bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant rounded-md max-w-lg w-full p-6 flex flex-col gap-5">
+      <header class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+        <h2 id="entry-modal-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Record Sale or Purchase</h2>
+        <button id="close-entry-btn" type="button" aria-label="Close modal" class="w-8 h-8 rounded flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </header>
+
+      <form id="quick-entry-form" class="flex flex-col gap-4">
+        <div class="grid grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Entry Type</span>
+            <select id="entry-type" class="rounded bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+              <option value="sale">Mobile Sale</option>
+              <option value="purchase">Supplier Purchase</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Counter / Staff</span>
+            <input id="entry-counter" type="text" value="Counter 1 • Bilal" required class="rounded bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Phone Model</span>
+          <input id="entry-model" type="text" placeholder="e.g. iPhone 15 Pro" required class="rounded bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+        </label>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">15-Digit IMEI</span>
+            <input id="entry-imei" type="text" placeholder="358910248192099" maxlength="15" required class="rounded bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant px-3 py-2 font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-0">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Customer / Supplier</span>
+            <input id="entry-party" type="text" placeholder="e.g. Tariq Mahmood" required class="rounded bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+          </label>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Total Amount ($)</span>
+            <input id="entry-total" type="number" step="0.01" min="1" placeholder="950.00" required class="rounded bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant px-3 py-2 font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-0">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Udhaar / Due ($)</span>
+            <input id="entry-due" type="number" step="0.01" min="0" value="0" class="rounded bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant px-3 py-2 font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-0">
+          </label>
+        </div>
+
+        <footer class="pt-2 flex items-center justify-end gap-3">
+          <button id="cancel-entry-btn" type="button" class="px-4 py-2 rounded bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low">
+            Cancel
+          </button>
+          <button type="submit" class="px-4 py-2 rounded bg-light-primary text-light-on-primary border-[1.5px] border-light-primary font-label text-label-lg hover:bg-light-primary-container">
+            Save Entry
+          </button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const entries = [
+        {
+          id: 1,
+          type: 'sale',
+          model: 'iPhone 15 Pro',
+          imei: '358910248192041',
+          party: 'Tariq Mahmood',
+          meta: 'Sale • Counter 1 • Nov 26',
+          total: 980,
+          due: 280
+        },
+        {
+          id: 2,
+          type: 'sale',
+          model: 'Galaxy S24 Ultra',
+          imei: '352044118903214',
+          party: 'Zainab Ali',
+          meta: 'Sale • Counter 2 • Nov 25',
+          total: 1050,
+          due: 0
+        },
+        {
+          id: 3,
+          type: 'purchase',
+          model: 'Pixel 8 Pro Lot',
+          imei: '359102994011822',
+          party: 'Apex Mobile',
+          meta: 'Purchase • Mgr • Nov 24',
+          total: 1240,
+          due: 440
+        },
+        {
+          id: 4,
+          type: 'sale',
+          model: 'iPhone 14 Refurb',
+          imei: '354819002341567',
+          party: 'Usman Qureshi',
+          meta: 'Sale • Counter 1 • Nov 22',
+          total: 540,
+          due: 160
+        },
+        {
+          id: 5,
+          type: 'sale',
+          model: 'OnePlus 12R',
+          imei: '864920113409812',
+          party: 'Faisal Nadeem',
+          meta: 'Sale • Counter 2 • Nov 20',
+          total: 490,
+          due: 200
+        },
+        {
+          id: 6,
+          type: 'purchase',
+          model: 'Xiaomi 14 Lot',
+          imei: '861049228371005',
+          party: 'Global Tech',
+          meta: 'Purchase • Mgr • Nov 18',
+          total: 1250,
+          due: 0
+        },
+        {
+          id: 7,
+          type: 'sale',
+          model: 'Galaxy A55 5G',
+          imei: '357712004918230',
+          party: 'Walk-in Cash',
+          meta: 'Sale • Counter 1 • Nov 15',
+          total: 1270,
+          due: 0
+        }
+      ];
+
+      let activeFilter = 'all';
+      let searchQuery = '';
+      let isLocked = false;
+
+      const ledgerBody = document.getElementById('ledger-body');
+      const ledgerCount = document.getElementById('ledger-count');
+      const searchInput = document.getElementById('ledger-search');
+      const filterChips = document.querySelectorAll('.filter-chip');
+      const closeMonthBtn = document.getElementById('close-month-btn');
+      const monthStatusPill = document.getElementById('month-status-pill');
+
+      const fmt = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+      function updateSummary() {
+        const totalSales = entries.filter(e => e.type === 'sale').reduce((s, e) => s + e.total, 0);
+        const totalPurchases = entries.filter(e => e.type === 'purchase').reduce((s, e) => s + e.total, 0);
+        const udhaarDue = entries.filter(e => e.type === 'sale').reduce((s, e) => s + e.due, 0);
+        const supplierDue = entries.filter(e => e.type === 'purchase').reduce((s, e) => s + e.due, 0);
+        const cashCollected = totalSales - udhaarDue;
+        const netProfit = totalSales - totalPurchases;
+
+        document.getElementById('summary-total-sales').textContent = fmt(totalSales);
+        document.getElementById('summary-total-purchases').textContent = fmt(totalPurchases);
+        document.getElementById('summary-udhaar-due').textContent = fmt(udhaarDue);
+        document.getElementById('summary-supplier-due').textContent = fmt(supplierDue);
+        document.getElementById('summary-net-profit').textContent = fmt(netProfit);
+        document.getElementById('summary-cash-collected').textContent = 'Cash collected: ' + fmt(cashCollected);
+      }
+
+      function renderTable() {
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = entries.filter(item => {
+          if (activeFilter === 'sale' && item.type !== 'sale') return false;
+          if (activeFilter === 'purchase' && item.type !== 'purchase') return false;
+          if (activeFilter === 'udhaar' && item.due <= 0) return false;
+          if (!q) return true;
+          return (
+            item.model.toLowerCase().includes(q) ||
+            item.imei.toLowerCase().includes(q) ||
+            item.party.toLowerCase().includes(q)
+          );
+        });
+
+        ledgerBody.innerHTML = filtered.map(item => {
+          let badgeHtml = '';
+          let actionHtml = '';
+
+          if (item.due === 0) {
+            badgeHtml = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Paid</span>`;
+            actionHtml = `<button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-lowest text-light-on-surface-variant border-[1.5px] border-light-outline-variant hover:bg-light-surface-container-low" aria-label="View receipt"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">receipt_long</span></button>`;
+          } else if (item.type === 'sale') {
+            badgeHtml = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Udhaar</span>`;
+            actionHtml = `<button type="button" data-settle-id="${item.id}" class="settle-btn px-3 py-1.5 rounded border-[1.5px] border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low">Collect</button>`;
+          } else {
+            badgeHtml = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm" data-design-text-token="label-sm">Payable</span>`;
+            actionHtml = `<button type="button" data-settle-id="${item.id}" class="settle-btn px-3 py-1.5 rounded border-[1.5px] border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low">Settle</button>`;
+          }
+
+          const dueLine = item.due > 0
+            ? `<div class="font-mono text-mono-sm ${item.type === 'sale' ? 'text-warning' : 'text-light-error'} tabular-nums">Due: ${fmt(item.due)}</div>`
+            : `<div class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Settled</div>`;
+
+          return `
+            <tr class="hover:bg-light-surface-container-low/60 transition-colors duration-state-change">
+              <td class="py-4 px-4">
+                <div class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">${item.model}</div>
+                <div class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">${item.imei}</div>
+              </td>
+              <td class="py-4 px-3">
+                <div class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">${item.party}</div>
+                <div class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">${item.meta}</div>
+              </td>
+              <td class="py-4 px-3 text-right">
+                <div class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">${fmt(item.total)}</div>
+                ${dueLine}
+              </td>
+              <td class="py-4 px-3">${badgeHtml}</td>
+              <td class="py-4 px-4 text-right">${actionHtml}</td>
+            </tr>
+          `;
+        }).join('');
+
+        ledgerCount.textContent = `Showing ${filtered.length} of ${entries.length} entries`;
+
+        document.querySelectorAll('.settle-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (isLocked) return;
+            const id = Number(btn.getAttribute('data-settle-id'));
+            const target = entries.find(e => e.id === id);
+            if (target) {
+              target.due = 0;
+              updateSummary();
+              renderTable();
+            }
+          });
+        });
+      }
+
+      filterChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          activeFilter = chip.getAttribute('data-filter');
+          filterChips.forEach(c => {
+            const isSelected = c === chip;
+            c.className = isSelected
+              ? 'filter-chip px-3.5 py-1.5 rounded-full border-[1.5px] border-light-primary bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change'
+              : 'filter-chip px-3.5 py-1.5 rounded-full border-[1.5px] border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-sm transition-colors duration-state-change';
+          });
+          renderTable();
+        });
+      });
+
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderTable();
+      });
+
+      closeMonthBtn.addEventListener('click', () => {
+        isLocked = !isLocked;
+        if (isLocked) {
+          closeMonthBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified</span><span class="font-label text-label-lg" data-design-text-token="label-lg">Month Closed &amp; Locked</span>';
+          closeMonthBtn.classList.remove('bg-light-primary', 'border-light-primary');
+          closeMonthBtn.classList.add('bg-light-secondary', 'border-light-secondary');
+          monthStatusPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container';
+          monthStatusPill.innerHTML = '<span class="font-label text-label-sm" data-design-text-token="label-sm">Closed &amp; Locked</span>';
+        } else {
+          closeMonthBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">lock</span><span class="font-label text-label-lg" data-design-text-token="label-lg">Close &amp; Lock Month</span>';
+          closeMonthBtn.classList.remove('bg-light-secondary', 'border-light-secondary');
+          closeMonthBtn.classList.add('bg-light-primary', 'border-light-primary');
+          monthStatusPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warning-container text-on-warning-container';
+          monthStatusPill.innerHTML = '<span class="font-label text-label-sm" data-design-text-token="label-sm">Open for Audit</span>';
+        }
+      });
+
+      const modal = document.getElementById('entry-modal');
+      const openModalBtn = document.getElementById('open-entry-btn');
+      const closeModalBtn = document.getElementById('close-entry-btn');
+      const cancelModalBtn = document.getElementById('cancel-entry-btn');
+      const entryForm = document.getElementById('quick-entry-form');
+
+      openModalBtn.addEventListener('click', () => modal.classList.remove('hidden'));
+      closeModalBtn.addEventListener('click', () => modal.classList.add('hidden'));
+      cancelModalBtn.addEventListener('click', () => modal.classList.add('hidden'));
+
+      entryForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const type = document.getElementById('entry-type').value;
+        const counter = document.getElementById('entry-counter').value.trim();
+        const model = document.getElementById('entry-model').value.trim();
+        const imei = document.getElementById('entry-imei').value.trim();
+        const party = document.getElementById('entry-party').value.trim();
+        const total = parseFloat(document.getElementById('entry-total').value) || 0;
+        const due = parseFloat(document.getElementById('entry-due').value) || 0;
+
+        entries.unshift({
+          id: Date.now(),
+          type,
+          model,
+          imei,
+          party,
+          meta: `${type === 'sale' ? 'Sale' : 'Purchase'} • ${counter} • Nov 27`,
+          total,
+          due
+        });
+
+        modal.classList.add('hidden');
+        entryForm.reset();
+        updateSummary();
+        renderTable();
+      });
+
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const f = params.get('filter');
+        if (f) {
+          const targetChip = Array.from(filterChips).find(c => c.getAttribute('data-filter') === f);
+          if (targetChip) targetChip.click();
+        }
+      } catch (err) {}
+
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenuDrawer = document.getElementById('mobile-menu-drawer');
+      if (mobileMenuBtn && mobileMenuDrawer) {
+        mobileMenuBtn.addEventListener('click', () => {
+          mobileMenuDrawer.classList.toggle('hidden');
+        });
+      }
+
+      updateSummary();
+      renderTable();
+    })();
+  </script>
+
+
+</body></html>

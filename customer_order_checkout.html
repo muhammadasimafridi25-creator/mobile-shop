@@ -1,0 +1,426 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Order Checkout — BazaarPOS</title>
+  <script>
+    if (localStorage.getItem('bazaarpos_customer_logged_in') !== 'true' && sessionStorage.getItem('bazaarpos_customer_logged_in') !== 'true') {
+      document.documentElement.style.display = 'none';
+      window.location.replace('customer_login_sign_up.html?msg=login_required&next=customer_order_checkout.html');
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#781F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9A3412',
+        'light-on-primary-container': '#FFBDA9',
+        'light-secondary': '#006A63',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#99EFE5',
+        'light-on-secondary-container': '#006F67',
+        'light-tertiary': '#004172',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005999',
+        'light-on-tertiary-container': '#ABCFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#241916',
+        'light-surface': '#FFF8F6',
+        'light-surface-dim': '#EBD5D0',
+        'light-surface-bright': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1ED',
+        'light-surface-container': '#FFE9E4',
+        'light-surface-container-high': '#F9E4DE',
+        'light-surface-container-highest': '#F4DED8',
+        'light-on-surface': '#241916',
+        'light-surface-variant': '#FCDCD3',
+        'light-on-surface-variant': '#57423C',
+        'light-outline': '#8B716A',
+        'light-outline-variant': '#DEC0B7',
+        'light-inverse-surface': '#3A2D2A',
+        'light-inverse-on-surface': '#FFEDE8',
+        'light-inverse-primary': '#FFB59F',
+        'dark-primary': '#FFB59F',
+        'dark-on-primary': '#5F1600',
+        'dark-primary-container': '#9A3412',
+        'dark-on-primary-container': '#FFBDA9',
+        'dark-secondary': '#80D5CB',
+        'dark-on-secondary': '#003733',
+        'dark-secondary-container': '#007068',
+        'dark-on-secondary-container': '#9AF0E5',
+        'dark-tertiary': '#A0CAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#005999',
+        'dark-on-tertiary-container': '#ABCFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1B110E',
+        'dark-on-background': '#F4DED8',
+        'dark-surface': '#1B110E',
+        'dark-surface-dim': '#1B110E',
+        'dark-surface-bright': '#443632',
+        'dark-surface-container-lowest': '#160C09',
+        'dark-surface-container-low': '#241916',
+        'dark-surface-container': '#281D1A',
+        'dark-surface-container-high': '#342724',
+        'dark-surface-container-highest': '#3F322E',
+        'dark-on-surface': '#F4DED8',
+        'dark-surface-variant': '#57423C',
+        'dark-on-surface-variant': '#DEC0B7',
+        'dark-outline': '#A68B83',
+        'dark-outline-variant': '#57423C',
+        'dark-inverse-surface': '#F4DED8',
+        'dark-inverse-on-surface': '#3A2D2A',
+        'dark-inverse-primary': '#A53C19',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=IBM+Plex+Mono:wght@500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Task Flow Header (Back link + Brand, no root tabs) -->
+    <header class="bg-light-surface-container-lowest border-b-[1.5px] border-light-outline-variant sticky top-0 z-30">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+        <a href="online_mobile_store.html" class="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded border-[1.5px] border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-xs sm:text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span>Store</span>
+        </a>
+
+        <a href="index.html" class="flex items-center gap-2 hover:opacity-85 transition-opacity">
+          <div class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">smartphone</span>
+          </div>
+          <span class="font-headline text-base sm:text-title-lg text-light-on-surface" data-design-text-token="title-lg">BazaarPOS</span>
+        </a>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="flex items-center gap-1.5 text-light-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span>
+            <span class="font-label text-xs sm:text-label-sm" data-design-text-token="label-sm">IMEI Verified</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Checkout Workspace -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex flex-col gap-6 sm:gap-8">
+
+      <div class="flex flex-col gap-1 border-b border-light-outline-variant pb-5">
+        <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+          Order Checkout
+        </h1>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+          Confirm your delivery details and payment preference. Your 15-digit IMEI invoice will be packed with the order.
+        </p>
+      </div>
+
+      <!-- Confirmed Order Banner (Hidden until Place Order is clicked) -->
+      <section id="order-confirmed-banner" class="hidden bg-success-container border-[1.5px] border-success rounded-md p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-start gap-4">
+          <span class="material-symbols-outlined text-on-success-container text-[28px] shrink-0" aria-hidden="true">check_circle</span>
+          <div class="flex flex-col gap-1">
+            <h2 class="font-headline text-headline-md text-on-success-container" data-design-text-token="headline-md">Order Confirmed — #BP-2026-8412</h2>
+            <p class="font-body text-body-md text-on-success-container" data-design-text-token="body-md">
+              Our counter manager is assigning the sealed IMEI serials and will call you within 20 minutes to confirm dispatch.
+            </p>
+            <div class="flex items-center gap-3 mt-2">
+              <a href="online_mobile_store.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-white text-on-success-container border border-success font-label text-label-sm font-semibold hover:bg-success-container">
+                <span class="material-symbols-outlined text-[16px]">shopping_bag</span>
+                <span>Continue Shopping</span>
+              </a>
+              <a href="index.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-white text-on-success-container border border-success font-label text-label-sm font-semibold hover:bg-success-container">
+                <span class="material-symbols-outlined text-[16px]">home</span>
+                <span>Go to Hub</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <span class="font-mono text-mono-md text-on-success-container shrink-0 tabular-nums" data-design-text-token="mono-md">Nov 27, 2026</span>
+      </section>
+
+      <!-- 2-Column Checkout Grid -->
+      <form id="checkout-form" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left 7 cols: Delivery & Payment -->
+        <div class="lg:col-span-7 flex flex-col gap-6">
+
+          <!-- Delivery Details Card -->
+          <!-- COMPONENT: card-outlined -->
+          <section data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant rounded-md p-6 flex flex-col gap-5">
+            <header class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">1. Customer &amp; Delivery</h2>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Required</span>
+            </header>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Full Name</span>
+                <input type="text" placeholder="Asim Khan" required class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-0">
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Mobile Number</span>
+                <input type="tel" placeholder="03091282150" required class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant font-mono text-mono-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-0">
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Delivery Address</span>
+              <input type="text" placeholder="Malir" required class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-0">
+            </label>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">City</span>
+                <input type="text" placeholder="Karachi" required class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-0">
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Delivery Speed</span>
+                <select id="delivery-speed" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+                  <option value="10" selected>Same-Day Courier ($10.00)</option>
+                  <option value="0">Counter Pickup ($0.00)</option>
+                </select>
+              </label>
+            </div>
+          </section>
+
+          <!-- Payment Method Card -->
+          <!-- COMPONENT: card-outlined -->
+          <section data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant rounded-md p-6 flex flex-col gap-5">
+            <header class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">2. Payment Method</h2>
+              <span class="material-symbols-outlined text-light-secondary text-[20px]" aria-hidden="true">payments</span>
+            </header>
+
+            <div class="flex flex-col gap-3">
+              <label class="flex items-start gap-3 p-4 rounded border-[1.5px] border-light-primary bg-light-surface-container-low cursor-pointer">
+                <input type="radio" name="payment" value="cod" checked class="mt-1 text-light-primary focus:ring-light-primary">
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Cash on Delivery</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Verify the sealed box and 15-digit IMEI sticker at your doorstep before paying.</span>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-3 p-4 rounded border-[1.5px] border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low cursor-pointer">
+                <input type="radio" name="payment" value="bank" class="mt-1 text-light-primary focus:ring-light-primary">
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Instant Bank Transfer</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Pay directly to BazaarPOS Retail account; priority same-day dispatch.</span>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-3 p-4 rounded border-[1.5px] border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low cursor-pointer">
+                <input type="radio" name="payment" value="counter" class="mt-1 text-light-primary focus:ring-light-primary">
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Pay at Shop Counter</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Reserve stock for 24 hours and pay in person at Counter 1 or Counter 2.</span>
+                </div>
+              </label>
+            </div>
+
+            <!-- Submit Button directly in Customer & Delivery / Payment Form -->
+            <div class="pt-3 border-t border-light-outline-variant">
+              <button id="form-submit-order-btn" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded bg-light-primary text-light-on-primary border-[1.5px] border-light-primary hover:bg-light-primary-container font-label text-label-lg font-bold shadow-sm transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+                <span>Submit Order • $1,480.00</span>
+              </button>
+              <p class="font-body text-xs text-light-on-surface-variant text-center mt-2">
+                Click here or on the Order Summary to confirm your order.
+              </p>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Right 5 cols: Sticky Order Summary -->
+        <aside class="lg:col-span-5 lg:sticky lg:top-24">
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-low border-[1.5px] border-light-outline-variant rounded-md p-6 flex flex-col gap-5">
+            <header class="flex items-center justify-between border-b border-light-outline-variant pb-4">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Order Summary</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">2 items reserved from counter</p>
+              </div>
+              <span class="material-symbols-outlined text-light-primary text-[22px]" aria-hidden="true">shopping_bag</span>
+            </header>
+
+            <!-- Cart Line Items -->
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-3 p-3 rounded bg-light-surface-container-lowest border border-light-outline-variant">
+                <div class="flex items-center gap-3">
+                  <img src="images/phone_iphone15.jpg" alt="iPhone 15 Pro" class="w-14 h-14 rounded object-cover border border-light-outline-variant shrink-0">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">iPhone 15 Pro</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">256GB • New Sealed • Qty 1</span>
+                  </div>
+                </div>
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums shrink-0" data-design-text-token="mono-md">$980.00</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 p-3 rounded bg-light-surface-container-lowest border border-light-outline-variant">
+                <div class="flex items-center gap-3">
+                  <img src="images/phone_oneplus12.jpg" alt="OnePlus 12R 5G" class="w-14 h-14 rounded object-cover border border-light-outline-variant shrink-0">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">OnePlus 12R 5G</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">256GB • New Sealed • Qty 1</span>
+                  </div>
+                </div>
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums shrink-0" data-design-text-token="mono-md">$490.00</span>
+              </div>
+            </div>
+
+            <!-- Totals -->
+            <div class="border-t border-light-outline-variant pt-4 flex flex-col gap-2.5">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Subtotal</span>
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">$1,470.00</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Courier Fee</span>
+                <span id="shipping-fee" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">$10.00</span>
+              </div>
+              <div class="border-t border-light-outline-variant pt-3 flex items-center justify-between">
+                <span class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Total Due</span>
+                <span id="order-total" class="font-headline text-headline-lg text-light-primary tabular-nums" data-design-text-token="headline-lg">$1,480.00</span>
+              </div>
+            </div>
+
+            <!-- Primary Place Order CTA -->
+            <footer class="pt-1 flex flex-col gap-3">
+              <!-- COMPONENT: button-primary -->
+              <button id="place-order-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded bg-light-primary text-light-on-primary border-[1.5px] border-light-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lock</span>
+                <span id="place-order-label" class="font-label text-label-lg" data-design-text-token="label-lg">Place Order • $1,480.00</span>
+              </button>
+
+              <p class="font-body text-body-sm text-light-on-surface-variant text-center" data-design-text-token="body-sm">
+                Includes 15-digit IMEI invoice &amp; 7-day counter exchange warranty.
+              </p>
+            </footer>
+          </article>
+        </aside>
+
+      </form>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const subtotal = 1470;
+      const deliverySelect = document.getElementById('delivery-speed');
+      const shippingEl = document.getElementById('shipping-fee');
+      const totalEl = document.getElementById('order-total');
+      const placeOrderLabel = document.getElementById('place-order-label');
+      const placeOrderBtn = document.getElementById('place-order-btn');
+      const formSubmitBtn = document.getElementById('form-submit-order-btn');
+      const checkoutForm = document.getElementById('checkout-form');
+      const confirmedBanner = document.getElementById('order-confirmed-banner');
+
+      const fmt = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+      deliverySelect.addEventListener('change', () => {
+        const fee = Number(deliverySelect.value) || 0;
+        const total = subtotal + fee;
+        shippingEl.textContent = fmt(fee);
+        totalEl.textContent = fmt(total);
+        placeOrderLabel.textContent = `Place Order • ${fmt(total)}`;
+        if (formSubmitBtn) {
+          formSubmitBtn.querySelector('span:last-child').textContent = `Submit Order • ${fmt(total)}`;
+        }
+      });
+
+      checkoutForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        confirmedBanner.classList.remove('hidden');
+        confirmedBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        placeOrderBtn.disabled = true;
+        placeOrderBtn.classList.add('opacity-60', 'cursor-not-allowed');
+        placeOrderLabel.textContent = 'Order Confirmed';
+        if (formSubmitBtn) {
+          formSubmitBtn.disabled = true;
+          formSubmitBtn.classList.add('opacity-60', 'cursor-not-allowed');
+          formSubmitBtn.querySelector('span:last-child').textContent = 'Order Confirmed';
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>
